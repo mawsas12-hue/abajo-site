@@ -1,0 +1,92 @@
+/* ---------- إعدادات عامة ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #0a0618; }
+body {
+  font-family: "Manrope", system-ui, sans-serif;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- تثبيت الشاشة ---------- */
+/* 400vh = أربعة أضعاف ارتفاع الشاشة، فيكون التمرير الفعلي ثلاثة أضعاف */
+.story { position: relative; height: 400vh; }
+
+/* sticky: تبقى الشاشة ملتصقة بأعلى الصفحة بينما تتمرر الحاوية خلفها */
+.viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* المشاهد فوق بعضها: كل مشهد يملأ الشاشة كلها */
+.scene { position: absolute; inset: 0; }
+.scene--night  { z-index: 1; background: linear-gradient(180deg, #05030f, #120a2e 70%, #2a1450); }
+.scene--sunset { z-index: 2; background: linear-gradient(180deg, #5a2a8a 0%, #d8508a 45%, #ff9a6a 80%, #ffd2a0 100%); }
+
+/* نص مؤقت لنعرف أي مشهد نراه، نحذفه عند الرسم */
+.todo {
+  display: grid; place-items: center; height: 100%;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(28px, 6vw, 72px);
+  color: rgba(255, 255, 255, .85);
+}
+
+/* ---------- حركة تمرير مؤقتة (CSS فقط) ---------- */
+
+/* ---------- الستارة ---------- */
+/* لوح طويل (220 ضعف ارتفاع الشاشة): أعلاه حافة النبات وأسفله لون صلب */
+.curtain {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 220svh;
+  z-index: 3;                 /* فوق المشهدين */
+  pointer-events: none;       /* لا تمنع الضغط على ما تحتها */
+  will-change: transform;     /* تنبيه للمتصفح ليجهّز الحركة */
+}
+.curtain .fringe { display: block; width: 100%; height: 50svh; }
+.curtain .solid  { height: 170svh; background: #05030f; }  /* نفس لون أعلى مشهد الليل */
+
+/* ---------- النصوص ---------- */
+.copy { position: absolute; z-index: 4; display: flex; flex-direction: column; }
+
+/* نص الغروب: يسار، وسط الشاشة عمودياً (بدون transform حتى لا يتعارض مع GSAP) */
+.copy--day { left: 7vw; top: 0; bottom: 0; justify-content: center; padding-bottom: 6vh; align-items: flex-start; }
+
+/* نص الليل: أسفل اليمين، محاذاة لليمين */
+.copy--night { right: 7vw; bottom: 9vh; align-items: flex-end; text-align: right; }
+
+.count { font-size: 12px; letter-spacing: .12em; margin-bottom: 14px; }
+.title {
+  font-family: "Fraunces", Georgia, serif;   /* خط Serif كما في الفيديو */
+  font-weight: 600;
+  font-size: clamp(52px, 8.4vw, 150px);
+  line-height: .92;
+  color: #fff;
+}
+.lead {
+  margin: 22px 0 26px;
+  max-width: 280px;
+  font-size: clamp(11px, .9vw, 13px);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, .8);
+}
+
+/* الأزرار: مصمت أبيض للغروب، وبحدود فقط لليل */
+.btn { font: 600 12px "Manrope", sans-serif; padding: 11px 30px; cursor: pointer; letter-spacing: .04em; transition: background .25s, color .25s; }
+.btn--solid { background: #fff; color: #2a1040; border: 1px solid #fff; }
+.btn--solid:hover { background: transparent; color: #fff; }
+.btn--ghost { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .7); }
+.btn--ghost:hover { background: #fff; color: #1a0d3a; }
+
+/* الجوال */
+@media (max-width: 700px) {
+  .title { font-size: 15vw; }
+  .copy--day { top: auto; bottom: 11vh; justify-content: flex-end; padding-bottom: 0; }
+  .copy--night { bottom: 11vh; }
+  .lead { max-width: 78vw; font-size: 12px; }
+}
+
+.art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene--sunset { will-change: transform; }

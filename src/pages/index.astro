@@ -1,0 +1,37 @@
+---
+import Abajo from '../layouts/Abajo.astro';
+import Sunset from '../components/Sunset.astro';
+import Copy from '../components/Copy.astro';
+---
+<Abajo title="BELLOUQID — Abajo Ridge">
+  <main class="story" id="story">
+    <div class="viewport">
+
+      <!-- المشهد الثاني (الليل): في الخلف -->
+      <section class="scene scene--night" id="night">
+        <Copy side="night" count="04/05" line1="Cloudy" line2="Perch" text="Lantern lit and the stars out. The best ideas arrive when everything finally goes quiet." button="Return" go="up" />
+      </section>
+
+      <!-- المشهد الأول (الغروب): في الوسط -->
+      <section class="scene scene--sunset" id="sunset">
+        <Sunset />
+        <Copy side="day" count="04/05" line1="Abajo" line2="Ridge" text="A quiet ridge at the edge of the world. Keep scrolling to see what the night holds." button="Explore" go="down" />
+      </section>
+
+      <!-- الستارة: في الأمام، تصعد من الأسفل وتغطي كل شيء -->
+      <div class="curtain" id="curtain" aria-hidden="true">
+        <!-- حافة النبات: طبقتان بألوان مختلفة لإعطاء عمق -->
+        <svg class="fringe" viewBox="0 0 1600 300" preserveAspectRatio="none">
+          <path fill="#2b0f3d" d="M0 300 L0 200 L40 90 L90 210 L150 60 L210 220 L270 120 L330 230 L400 40 L460 215 L530 110 L600 235 L670 70 L740 225 L810 130 L880 240 L950 50 L1020 220 L1090 100 L1160 235 L1230 65 L1300 225 L1370 120 L1440 230 L1510 80 L1560 215 L1600 150 L1600 300Z"/>
+          <path fill="#05030f" d="M0 300 L0 250 L30 160 L70 255 L120 120 L170 260 L230 170 L290 265 L350 100 L410 260 L480 175 L540 268 L610 130 L680 262 L740 185 L800 270 L870 110 L930 262 L1000 170 L1070 268 L1140 120 L1210 262 L1280 180 L1350 270 L1420 140 L1490 262 L1550 190 L1600 255 L1600 300Z"/>
+        </svg>
+        <div class="solid"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    import '../scripts/abajo.js';
+  </script>
+</Abajo>

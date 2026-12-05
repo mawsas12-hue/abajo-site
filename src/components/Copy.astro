@@ -1,0 +1,13 @@
+---
+// مكوّن النص: عنوان من سطرين + فقرة + زر + عدّاد
+// side = day أو night (يحدد المكان والشكل)، go = الاتجاه الذي يذهب إليه الزر
+const { side, count, line1, line2, text, button, go } = Astro.props;
+// العنوان الأول h1 (للبحث في جوجل)، والثاني h2
+const Tag = side === 'day' ? 'h1' : 'h2';
+---
+<div class={`copy copy--${side}`}>
+  <span class="count">{count}</span>
+  <Tag class="title">{line1}<br />{line2}</Tag>
+  <p class="lead">{text}</p>
+  <button class={`btn ${side === 'day' ? 'btn--solid' : 'btn--ghost'}`} data-go={go}>{button}</button>
+</div>
