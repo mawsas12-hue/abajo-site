@@ -23,7 +23,7 @@ body {
 /* المشاهد فوق بعضها: كل مشهد يملأ الشاشة كلها */
 .scene { position: absolute; inset: 0; }
 .scene--night  { z-index: 1; background: linear-gradient(180deg, #05030f, #120a2e 70%, #2a1450); }
-.scene--sunset { z-index: 2; background: linear-gradient(180deg, #5a2a8a 0%, #d8508a 45%, #ff9a6a 80%, #ffd2a0 100%); }
+.scene--sunset { z-index: 2; background: url("/hero.png") center/cover no-repeat; }
 
 /* نص مؤقت لنعرف أي مشهد نراه، نحذفه عند الرسم */
 .todo {
