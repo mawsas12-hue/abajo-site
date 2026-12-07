@@ -88,5 +88,5 @@ body {
   .lead { max-width: 78vw; font-size: 12px; }
 }
 
-.art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.art { display: none; }
 .scene--sunset { will-change: transform; }
