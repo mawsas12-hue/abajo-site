@@ -1,21 +1,19 @@
 ---
 import Abajo from '../layouts/Abajo.astro';
-import Sunset from '../components/Sunset.astro';
 import Copy from '../components/Copy.astro';
 ---
-<Abajo title="BELLOUQID — Abajo Ridge">
+<Abajo title="BELLOUQID — سورة النمل">
   <main class="story" id="story">
     <div class="viewport">
 
       <!-- المشهد الثاني (الليل): في الخلف -->
       <section class="scene scene--night" id="night">
-        <Copy side="night" count="04/05" line1="Cloudy" line2="Perch" text="Lantern lit and the stars out. The best ideas arrive when everything finally goes quiet." button="Return" go="up" />
+        <Copy side="night" count="30/93" lines={["إِنَّهُ مِن سُلَيْمَانَ", "وَإِنَّهُ بِسْمِ اللَّهِ", "الرَّحْمَٰنِ الرَّحِيمِ"]} text="سورة النمل — الآية 30" button="رجوع" go="up" />
       </section>
 
-      <!-- المشهد الأول (الغروب): في الوسط -->
+      <!-- المشهد الأول: صورة hero.png تأتي من CSS (تم حذف رسم SVG القديم) -->
       <section class="scene scene--sunset" id="sunset">
-        <Sunset />
-        <Copy side="day" count="04/05" line1="Abajo" line2="Ridge" text="A quiet ridge at the edge of the world. Keep scrolling to see what the night holds." button="Explore" go="down" />
+        <Copy side="day" count="28/93" lines={["اذْهَب بِّكِتَابِي هَٰذَا", "فَأَلْقِهْ إِلَيْهِمْ", "ثُمَّ تَوَلَّ عَنْهُمْ", "فَانظُرْ مَاذَا يَرْجِعُونَ"]} text="سورة النمل — الآية 28" button="التالي" go="down" />
       </section>
 
       <!-- الستارة: في الأمام، تصعد من الأسفل وتغطي كل شيء -->

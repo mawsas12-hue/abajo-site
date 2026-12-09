@@ -16,12 +16,19 @@ body {
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;   /* dvh = الارتفاع الفعلي الحالي، فيملأ الشاشة عند التدوير */
   overflow: hidden;
 }
 
 /* المشاهد فوق بعضها: كل مشهد يملأ الشاشة كلها */
 .scene { position: absolute; inset: 0; }
+
+/* تدرج داكن فوق الصورة وتحت النص ليظهر الخط الأبيض بوضوح (الصورة تبقى ظاهرة في الأعلى) */
+.scene::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(5,3,15,.32) 0%, rgba(5,3,15,.14) 35%, rgba(5,3,15,0) 55%);
+}
 .scene--night  { z-index: 1; background: url("/hero2.png") center/cover no-repeat; }
 .scene--sunset { z-index: 2; background: url("/hero.png") center/cover no-repeat; }
 
@@ -40,41 +47,42 @@ body {
 .curtain {
   position: absolute;
   left: 0; right: 0; top: 0;
-  height: 220svh;
+  height: 220dvh;
   z-index: 3;                 /* فوق المشهدين */
   pointer-events: none;       /* لا تمنع الضغط على ما تحتها */
   will-change: transform;     /* تنبيه للمتصفح ليجهّز الحركة */
 }
-.curtain .fringe { display: block; width: 100%; height: 50svh; }
-.curtain .solid  { height: 170svh; background: #05030f; }  /* نفس لون أعلى مشهد الليل */
+.curtain .fringe { display: block; width: 100%; height: 50dvh; }
+.curtain .solid  { height: 170dvh; background: #05030f; }  /* نفس لون أعلى مشهد الليل */
 
 /* ---------- النصوص ---------- */
-.copy { position: absolute; z-index: 4; display: flex; flex-direction: column; }
+.copy { position: absolute; z-index: 4; display: flex; flex-direction: column; text-shadow: 0 2px 4px rgba(0,0,0,.55), 0 4px 22px rgba(0,0,0,.65); }
 
 /* نص الغروب: يسار، وسط الشاشة عمودياً (بدون transform حتى لا يتعارض مع GSAP) */
-.copy--day { left: 7vw; top: 0; bottom: 0; justify-content: center; padding-bottom: 6vh; align-items: flex-start; }
+.copy--day { right: 7vw; top: 9vh; align-items: flex-start; }
 
 /* نص الليل: أسفل اليمين، محاذاة لليمين */
-.copy--night { right: 7vw; bottom: 9vh; align-items: flex-end; text-align: right; }
+.copy--night { right: 7vw; top: 9vh; align-items: flex-start; text-align: right; }
 
 .count { font-size: 12px; letter-spacing: .12em; margin-bottom: 14px; }
 .title {
-  font-family: "Fraunces", Georgia, serif;   /* خط Serif كما في الفيديو */
-  font-weight: 600;
-  font-size: clamp(52px, 8.4vw, 150px);
-  line-height: .92;
+  font-family: "Amiri", "Fraunces", Georgia, serif;   /* Amiri للعربية */
+  font-weight: 700;
+  font-size: clamp(48px, 6.4vw, 110px);
+  line-height: 1.5;               /* ارتفاع أكبر حتى لا تتداخل التشكيلات بين الأسطر */
   color: #fff;
 }
 .lead {
   margin: 22px 0 26px;
-  max-width: 280px;
-  font-size: clamp(11px, .9vw, 13px);
+  max-width: 420px;
+  font-family: "Amiri", serif;
+  font-size: clamp(18px, 1.6vw, 24px);
   line-height: 1.7;
   color: rgba(255, 255, 255, .8);
 }
 
 /* الأزرار: مصمت أبيض للغروب، وبحدود فقط لليل */
-.btn { font: 600 12px "Manrope", sans-serif; padding: 11px 30px; cursor: pointer; letter-spacing: .04em; transition: background .25s, color .25s; }
+.btn { font: 700 16px "Amiri", "Manrope", sans-serif; padding: 9px 30px; cursor: pointer; letter-spacing: 0; /* لا تباعد بين الأحرف: يقطع اتصال الحروف العربية */ transition: background .25s, color .25s; }
 .btn--solid { background: #fff; color: #2a1040; border: 1px solid #fff; }
 .btn--solid:hover { background: transparent; color: #fff; }
 .btn--ghost { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .7); }
@@ -82,10 +90,9 @@ body {
 
 /* الجوال */
 @media (max-width: 700px) {
-  .title { font-size: 15vw; }
-  .copy--day { top: auto; bottom: 11vh; justify-content: flex-end; padding-bottom: 0; }
-  .copy--night { bottom: 11vh; }
-  .lead { max-width: 78vw; font-size: 12px; }
+  .title { font-size: 11vw; }
+  .copy--day, .copy--night { top: 8vh; bottom: auto; }
+  .lead { max-width: 80vw; font-size: 19px; }
 }
 
 .art { display: none; }

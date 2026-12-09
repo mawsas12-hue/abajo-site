@@ -1,13 +1,17 @@
 ---
-// مكوّن النص: عنوان من سطرين + فقرة + زر + عدّاد
+// مكوّن النص: عدّاد + عنوان من عدة أسطر (الآية) + سطر مرجع + زر
 // side = day أو night (يحدد المكان والشكل)، go = الاتجاه الذي يذهب إليه الزر
-const { side, count, line1, line2, text, button, go } = Astro.props;
+// lines = مصفوفة أسطر العنوان (كل عنصر سطر)
+const { side, count, lines, text, button, go } = Astro.props;
 // العنوان الأول h1 (للبحث في جوجل)، والثاني h2
 const Tag = side === 'day' ? 'h1' : 'h2';
 ---
-<div class={`copy copy--${side}`}>
+<!-- dir=rtl و lang=ar: اتجاه النص من اليمين لليسار وخط عربي صحيح -->
+<div class={`copy copy--${side}`} dir="rtl" lang="ar">
   <span class="count">{count}</span>
-  <Tag class="title">{line1}<br />{line2}</Tag>
+  <Tag class="title">
+    {lines.map((l, i) => (<Fragment>{l}{i < lines.length - 1 && <br />}</Fragment>))}
+  </Tag>
   <p class="lead">{text}</p>
   <button class={`btn ${side === 'day' ? 'btn--solid' : 'btn--ghost'}`} data-go={go}>{button}</button>
 </div>
